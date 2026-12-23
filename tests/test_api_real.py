@@ -41,7 +41,7 @@ def test_geojson_response_structure():
     # Create client
     client = openrouteservice.Client(
         key=api_key,
-        base_url="https://api.openrouteservice.org",
+        base_url="https://api.heigit.org",
         timeout=30,
         retry_over_query_limit=True,
     )

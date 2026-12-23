@@ -67,5 +67,5 @@ GEOCODING_CACHE_FILE = ".openrouteservice_geocoding_cache.json"
 ROUTES_CACHE_FILE = ".openrouteservice_routes_cache.json"
 
 # API
-API_BASE_URL = "https://api.openrouteservice.org"
+API_BASE_URL = "https://api.heigit.org"
 API_TIMEOUT = 30
