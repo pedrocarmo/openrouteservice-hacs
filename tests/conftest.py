@@ -4,6 +4,26 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 from homeassistant.core import HomeAssistant
 
+# Standalone scripts that call the real API. Run them with python3, not pytest;
+# test_integration.py covers the real API under pytest.
+collect_ignore = ["test_api_integration.py", "test_api_real.py"]
+
+
+@pytest.fixture(autouse=True)
+def isolated_cache_files(tmp_path):
+    """Keep cache files out of the shared test config dir, so tests stay independent."""
+    with (
+        patch(
+            "custom_components.openrouteservice.GEOCODING_CACHE_FILE",
+            str(tmp_path / "geocoding_cache.json"),
+        ),
+        patch(
+            "custom_components.openrouteservice.ROUTES_CACHE_FILE",
+            str(tmp_path / "routes_cache.json"),
+        ),
+    ):
+        yield
+
 
 @pytest.fixture
 def mock_ors_client():

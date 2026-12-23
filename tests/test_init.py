@@ -2,10 +2,10 @@
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.openrouteservice import async_setup_entry, async_unload_entry
 from custom_components.openrouteservice.const import DOMAIN, SERVICE_PLAN_ROUTE
@@ -13,7 +13,7 @@ from custom_components.openrouteservice.const import DOMAIN, SERVICE_PLAN_ROUTE
 
 async def test_setup_entry(hass: HomeAssistant, mock_ors_client):
     """Test setting up a config entry."""
-    entry = ConfigEntry(
+    entry = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -35,7 +35,7 @@ async def test_setup_entry(hass: HomeAssistant, mock_ors_client):
 
 async def test_setup_entry_only_registers_service_once(hass: HomeAssistant, mock_ors_client):
     """Test that service is only registered once even with multiple entries."""
-    entry1 = ConfigEntry(
+    entry1 = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -44,7 +44,7 @@ async def test_setup_entry_only_registers_service_once(hass: HomeAssistant, mock
         entry_id="test_entry_id_1",
     )
 
-    entry2 = ConfigEntry(
+    entry2 = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -69,7 +69,7 @@ async def test_setup_entry_only_registers_service_once(hass: HomeAssistant, mock
 
 async def test_unload_entry(hass: HomeAssistant, mock_ors_client):
     """Test unloading a config entry."""
-    entry = ConfigEntry(
+    entry = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -90,7 +90,7 @@ async def test_unload_entry(hass: HomeAssistant, mock_ors_client):
 
 async def test_unload_entry_keeps_service_with_other_entries(hass: HomeAssistant, mock_ors_client):
     """Test that service persists when other entries exist."""
-    entry1 = ConfigEntry(
+    entry1 = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -99,7 +99,7 @@ async def test_unload_entry_keeps_service_with_other_entries(hass: HomeAssistant
         entry_id="test_entry_id_1",
     )
 
-    entry2 = ConfigEntry(
+    entry2 = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -121,7 +121,7 @@ async def test_unload_entry_keeps_service_with_other_entries(hass: HomeAssistant
 
 async def test_service_plan_route_success(hass: HomeAssistant, mock_ors_client):
     """Test successful route planning service call."""
-    entry = ConfigEntry(
+    entry = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -157,7 +157,7 @@ async def test_service_plan_route_success(hass: HomeAssistant, mock_ors_client):
 
 async def test_service_plan_route_with_defaults(hass: HomeAssistant, mock_ors_client):
     """Test route planning with default profile."""
-    entry = ConfigEntry(
+    entry = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -187,7 +187,7 @@ async def test_service_plan_route_with_defaults(hass: HomeAssistant, mock_ors_cl
 
 async def test_service_plan_route_geocoding_error(hass: HomeAssistant, mock_ors_client_no_features):
     """Test service call with geocoding error."""
-    entry = ConfigEntry(
+    entry = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
@@ -223,7 +223,7 @@ async def test_service_plan_route_api_error(hass: HomeAssistant):
         # First call succeeds (for setup validation)
         client_instance.pelias_search.return_value = {"features": [{"geometry": {"coordinates": [13.388860, 52.517037]}}]}
 
-        entry = ConfigEntry(
+        entry = MockConfigEntry(
             version=1,
             domain=DOMAIN,
             title="OpenRouteService",
@@ -253,7 +253,7 @@ async def test_service_plan_route_api_error(hass: HomeAssistant):
 
 async def test_service_without_return_response(hass: HomeAssistant, mock_ors_client):
     """Test service call without requesting response."""
-    entry = ConfigEntry(
+    entry = MockConfigEntry(
         version=1,
         domain=DOMAIN,
         title="OpenRouteService",
