@@ -19,6 +19,11 @@ This directory contains both **unit tests** (mocked) and **integration tests** (
 - ✅ Duplicate API key prevention
 - ✅ Description placeholders
 
+### `test_options_flow.py` - Options Flow Tests
+- ✅ Form opens with saved options
+- ✅ Saving options applies them to the running entry
+- ✅ Custom language code
+
 ### `test_init.py` - Integration Setup Tests
 - ✅ Config entry setup
 - ✅ Service registration (single and multiple entries)
