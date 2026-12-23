@@ -8,6 +8,9 @@ from homeassistant.core import HomeAssistant
 
 from custom_components.openrouteservice.const import DOMAIN
 
+# Home Assistant only loads custom integrations in tests when asked to
+pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
+
 
 async def test_form_display(hass: HomeAssistant):
     """Test that the form is displayed correctly."""

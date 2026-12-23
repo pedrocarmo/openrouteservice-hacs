@@ -14,18 +14,11 @@ from pathlib import Path
 # Add parent directory to path so we can import the component
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-# Import api module directly to avoid __init__.py imports
-import importlib.util
-spec = importlib.util.spec_from_file_location(
-    "api",
-    Path(__file__).parent.parent / "custom_components" / "openrouteservice" / "api.py"
+from custom_components.openrouteservice.api import (
+    CannotConnect,
+    InvalidAuth,
+    OpenRouteServiceAPI,
 )
-api_module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(api_module)
-
-OpenRouteServiceAPI = api_module.OpenRouteServiceAPI
-CannotConnect = api_module.CannotConnect
-InvalidAuth = api_module.InvalidAuth
 
 
 class MockHass:

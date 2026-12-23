@@ -133,15 +133,15 @@ sequenceDiagram
 ```mermaid
 stateDiagram-v2
     [*] --> UserInput: User adds integration
-    UserInput --> ValidateKey: Enter API key
-    ValidateKey --> CheckUnique: API validates
-    CheckUnique --> CreateEntry: Unique key
+    UserInput --> CheckUnique: Enter API key
+    CheckUnique --> ValidateKey: Unique key
+    ValidateKey --> CreateEntry: API validates
     CreateEntry --> RegisterService: Entry created
     RegisterService --> [*]: Ready
 
     ValidateKey --> ShowError: Invalid/Timeout
     ShowError --> UserInput: Retry
-    CheckUnique --> ShowError: Duplicate
+    CheckUnique --> [*]: Duplicate (already configured)
 ```
 
 ### Service Execution Flow

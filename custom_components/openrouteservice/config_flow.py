@@ -39,11 +39,12 @@ class OpenRouteServiceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            try:
-                # Set unique ID based on API key prefix
-                await self.async_set_unique_id(user_input[CONF_API_KEY][:12])
-                self._abort_if_unique_id_configured()
+            # Set unique ID based on API key prefix. Keep this outside the try
+            # block: aborting raises AbortFlow, which "except Exception" would catch.
+            await self.async_set_unique_id(user_input[CONF_API_KEY][:12])
+            self._abort_if_unique_id_configured()
 
+            try:
                 # Validate API key
                 api = OpenRouteServiceAPI(self.hass, user_input[CONF_API_KEY])
                 await api.validate_api_key()
@@ -82,15 +83,14 @@ class OpenRouteServiceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         config_entry: config_entries.ConfigEntry,
     ) -> config_entries.OptionsFlow:
         """Get the options flow for this handler."""
-        return OptionsFlowHandler(config_entry)
+        return OptionsFlowHandler()
 
 
 class OptionsFlowHandler(config_entries.OptionsFlow):
     """Handle options flow for OpenRouteService."""
 
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
+    def __init__(self) -> None:
         """Initialize options flow."""
-        self.config_entry = config_entry
         self._base_input: dict[str, Any] = {}
 
     async def async_step_init(
